@@ -20,6 +20,26 @@
 - Load `aidlc-docs/inception/reverse-engineering/technology-stack.md`
 - Use these to understand existing system when analyzing request
 
+### Step 1.5: Load Pre-existing Requirements Documents (if available)
+
+**MANDATORY**: Actively scan for pre-existing requirements documents provided by the user.
+
+**Scan path**: `aidlc-inputs/requirements/`
+
+**Procedure**:
+- Recursively list all files under `aidlc-inputs/requirements/`
+- Load every `.md`, `.txt` file as-is
+- For non-markdown formats (e.g., `.docx`, `.pdf`, `.xlsx`):
+  - Convert content to markdown if a conversion path is available
+  - Otherwise, log a warning in `aidlc-docs/audit.md` and request the user to provide a markdown version
+- Treat the recommended canonical filename as `requirements.md`, but accept any filename
+- Use the loaded documents as the **authoritative input** to the requirements analysis — do NOT discard or override the user's prior decisions
+- When generating the final requirements document in Step 7, **explicitly cite the source** of each requirement that originated from a pre-existing document (e.g., "Source: `aidlc-inputs/requirements/requirements.md`")
+
+**If no pre-existing documents are found**:
+- Log this fact in `aidlc-docs/audit.md`
+- Proceed normally — requirements will be gathered solely through user interaction
+
 ### Step 2: Analyze User Request (Intent Analysis)
 
 #### 2.1 Request Clarity
@@ -72,7 +92,8 @@
 
 Analyze whatever the user has provided:
    - Intent statements or descriptions (already logged in audit.md)
-   - Existing requirements documents (search workspace if mentioned)
+   - Pre-existing requirements documents loaded in Step 1.5 from `aidlc-inputs/requirements/`
+   - Existing requirements documents (search workspace if mentioned by user outside of `aidlc-inputs/`)
    - Pasted content or file references
    - Convert any non-markdown documents to markdown format 
 
@@ -133,6 +154,9 @@ Present the question file to the user and STOP.
      - Complexity estimate
    - Include both functional and non-functional requirements
    - Incorporate user's answers to clarifying questions
+   - **If pre-existing requirements were loaded in Step 1.5**:
+     - Include a `## Source Documents` section at the top listing the loaded input documents (relative paths under `aidlc-inputs/requirements/`)
+     - For each requirement that originated from a pre-existing document, append a `**Source**: <path>` line so traceability is preserved
    - Provide brief summary of key requirements
 
 ### Step 8: Update State Tracking

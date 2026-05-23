@@ -25,6 +25,10 @@ Design detailed business logic for the unit, technology-agnostic and focused pur
 ### Step 1: Analyze Unit Context
 - Read unit definition from `aidlc-docs/inception/application-design/unit-of-work.md`
 - Read assigned stories from `aidlc-docs/inception/application-design/unit-of-work-story-map.md`
+- **If screen design artifacts exist** (`aidlc-docs/inception/screen-design/screen-design.md`):
+  - Load the screen design document
+  - Identify which screens are owned by or related to this unit
+  - Use the captures, field definitions, and transitions to inform frontend component design
 - Understand unit responsibilities and boundaries
 
 ### Step 2: Create Functional Design Plan
@@ -50,7 +54,7 @@ Design detailed business logic for the unit, technology-agnostic and focused pur
 - **Integration Points** - Ask about external system interactions, APIs, and data exchange
 - **Error Handling** - Ask about error scenarios, validation failures, and exception handling
 - **Business Scenarios** - Ask about edge cases, alternative flows, and complex business situations
-- **Frontend Components** (if applicable) - Ask about UI component structure, user interactions, state management, and form handling
+- **Frontend Components** (if applicable) - Ask about UI component structure, user interactions, state management, and form handling. **If screen design artifacts exist under `aidlc-docs/inception/screen-design/`, reference them as the authoritative source for screen layout, field definitions, validation rules, and screen transitions — only ask questions about gaps not covered by the screen design**
 
 ### Step 4: Store Plan
 - Save as `aidlc-docs/construction/plans/{unit-name}-functional-design-plan.md`
@@ -74,6 +78,7 @@ Design detailed business logic for the unit, technology-agnostic and focused pur
   - User interaction flows
   - Form validation rules
   - API integration points (which backend endpoints each component uses)
+  - **If screen design artifacts exist**: Reference the relevant screen IDs from `aidlc-docs/inception/screen-design/screen-design.md` and link each frontend component to the screen(s) it implements
 
 ### Step 7: Present Completion Message
 - Present completion message in this structure:

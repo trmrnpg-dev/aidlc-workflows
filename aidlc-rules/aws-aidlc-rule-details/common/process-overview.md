@@ -18,8 +18,9 @@
 ## How It Works:
 • **AI analyzes** your request, workspace, and complexity to determine which stages are needed
 • **These stages always execute**: Workspace Detection, Requirements Analysis (adaptive depth), Workflow Planning, Code Generation (per-unit), Build and Test
-• **All other stages are conditional**: Reverse Engineering, User Stories, Application Design, Units Generation, per-unit design stages (Functional Design, NFR Requirements, NFR Design, Infrastructure Design)
+• **All other stages are conditional**: Reverse Engineering, User Stories, Application Design, Screen Design, Units Generation, per-unit design stages (Functional Design, NFR Requirements, NFR Design, Infrastructure Design)
 • **No fixed sequences**: Stages execute in the order that makes sense for your specific task
+• **Pre-existing inputs are honored**: If pre-created artifacts exist under `aidlc-inputs/` (e.g., requirements documents, mock HTML screens), AI-DLC loads and incorporates them automatically
 
 ## Your Team's Role:
 • **Answer questions** in dedicated question files using [Answer]: tags with letter choices (A, B, C, D, E)
@@ -41,6 +42,7 @@ flowchart TD
         Stories["User Stories<br/><b>CONDITIONAL</b>"]
         WP["Workflow Planning<br/><b>ALWAYS</b>"]
         AppDesign["Application Design<br/><b>CONDITIONAL</b>"]
+        ScreenDesign["Screen Design<br/><b>CONDITIONAL</b>"]
         UnitsG["Units Generation<br/><b>CONDITIONAL</b>"]
     end
     
@@ -67,8 +69,11 @@ flowchart TD
     Stories --> WP
     
     WP -.-> AppDesign
+    WP -.-> ScreenDesign
     WP -.-> UnitsG
+    AppDesign -.-> ScreenDesign
     AppDesign -.-> UnitsG
+    ScreenDesign -.-> UnitsG
     UnitsG --> FD
     FD -.-> NFRA
     NFRA -.-> NFRD
@@ -95,6 +100,7 @@ flowchart TD
     style Stories fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
     style AppDesign fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
 
+    style ScreenDesign fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
     style UnitsG fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
     style FD fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
     style NFRA fill:#FFA726,stroke:#E65100,stroke-width:3px,stroke-dasharray: 5 5,color:#000
@@ -112,12 +118,13 @@ flowchart TD
 **Stage Descriptions:**
 
 **🔵 INCEPTION PHASE** - Planning and Architecture
-- Workspace Detection: Analyze workspace state and project type (ALWAYS)
+- Workspace Detection: Analyze workspace state and project type, detect `aidlc-inputs/` (ALWAYS)
 - Reverse Engineering: Analyze existing codebase (CONDITIONAL - Brownfield only)
-- Requirements Analysis: Gather and validate requirements (ALWAYS - Adaptive depth)
+- Requirements Analysis: Gather and validate requirements; load pre-existing requirements from `aidlc-inputs/requirements/` if available (ALWAYS - Adaptive depth)
 - User Stories: Create user stories and personas (CONDITIONAL)
 - Workflow Planning: Create execution plan (ALWAYS)
 - Application Design: High-level component identification and service layer design (CONDITIONAL)
+- Screen Design: Generate screen design documents from mock HTML in `aidlc-inputs/mocks/` (CONDITIONAL - mock HTML existence)
 - Units Generation: Decompose into units of work (CONDITIONAL)
 
 **🟢 CONSTRUCTION PHASE** - Design, Implementation, Build and Test

@@ -34,6 +34,7 @@ AI-DLC is a structured yet flexible software development process that adapts to 
         | * User Stories (CONDITIONAL)          |
         | * Workflow Planning (ALWAYS)          |
         | * Application Design (CONDITIONAL)    |
+        | * Screen Design (CONDITIONAL)         |
         | * Units Generation (CONDITIONAL)      |
         +---------------------------------------+
                               |
@@ -91,9 +92,19 @@ AI-DLC is a structured yet flexible software development process that adapts to 
 - 📝 **Documented**: Complete audit trail of all decisions and changes
 - 🎛️ **User Control**: You can request stages be included or excluded
 
+## Pre-existing Inputs (Optional):
+
+If you have pre-created artifacts to feed into the workflow, place them under `aidlc-inputs/`:
+- 📋 **Pre-existing requirements documents** → `aidlc-inputs/requirements/` (e.g., `requirements.md`)
+- 🖼️ **Mock screens (HTML)** → `aidlc-inputs/mocks/` (e.g., `login.html`, `dashboard.html`)
+
+I'll automatically detect and incorporate these into the workflow:
+- Pre-existing requirements are loaded during **Requirements Analysis**
+- Mock HTML triggers the **Screen Design** stage to generate screen design documents with captures
+
 ## What Happens Next:
 
-1. **I'll analyze your workspace** to understand if this is a new or existing project
+1. **I'll analyze your workspace** to understand if this is a new or existing project (including detection of `aidlc-inputs/`)
 2. **I'll gather requirements** and ask clarifying questions if needed
 3. **I'll create an execution plan** showing which stages I propose to run and why
 4. **You'll review and approve** the plan (or request changes)

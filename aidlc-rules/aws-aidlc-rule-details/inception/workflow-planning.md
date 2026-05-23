@@ -128,6 +128,17 @@ Evaluate risk level:
 - No new components or methods
 - Pure implementation changes
 
+### 3.2.1 Screen Design - Execute IF:
+- Mock HTML files exist under `aidlc-inputs/mocks/` (auto-detected by Workspace Detection)
+- Project has UI/screen elements that need formal documentation
+
+**Skip IF**:
+- No mock HTML files under `aidlc-inputs/mocks/`
+- Backend-only project
+- Internal refactoring with no UI impact
+
+**Note**: This stage is primarily triggered by the existence of mock HTML in `aidlc-inputs/mocks/`. If the input is absent but the user has explicitly requested screen design, ask the user to provide the mock HTML before proceeding.
+
 ### 3.3 Design (Units Planning/Generation) - Execute IF:
 - New data models or schemas
 - API changes or new endpoints
@@ -261,6 +272,7 @@ flowchart TD
         US["User Stories<br/><b>STATUS</b>"]
         WP["Workflow Planning<br/><b>STATUS</b>"]
         AD["Application Design<br/><b>STATUS</b>"]
+        SD["Screen Design<br/><b>STATUS</b>"]
         UP["Units Planning<br/><b>STATUS</b>"]
         UG["Units Generation<br/><b>STATUS</b>"]
     end
@@ -301,6 +313,8 @@ flowchart TD
 - [x] Execution Plan (IN PROGRESS)
 - [ ] Application Design - [EXECUTE/SKIP]
   - **Rationale**: [Why executing or skipping]
+- [ ] Screen Design - [EXECUTE/SKIP]
+  - **Rationale**: [Why executing or skipping — typically EXECUTE when `aidlc-inputs/mocks/` contains HTML files]
 - [ ] Units Planning - [EXECUTE/SKIP]
   - **Rationale**: [Why executing or skipping]
 - [ ] Units Generation - [EXECUTE/SKIP]
@@ -367,6 +381,7 @@ Update `aidlc-docs/aidlc-state.md`:
 - [x] User Stories (if applicable)
 - [x] Workflow Planning
 - [ ] Application Design - [EXECUTE/SKIP]
+- [ ] Screen Design - [EXECUTE/SKIP]
 - [ ] Units Planning - [EXECUTE/SKIP]
 - [ ] Units Generation - [EXECUTE/SKIP]
 

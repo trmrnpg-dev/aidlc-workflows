@@ -14,7 +14,7 @@ Check if `aidlc-docs/aidlc-state.md` exists:
 - Scan workspace for source code files (.java, .py, .js, .ts, .jsx, .tsx, .kt, .kts, .scala, .groovy, .go, .rs, .rb, .php, .c, .h, .cpp, .hpp, .cc, .cs, .fs, etc.)
 - Check for build files (pom.xml, package.json, build.gradle, etc.)
 - Look for project structure indicators
-- Identify workspace root directory (NOT aidlc-docs/)
+- Identify workspace root directory (NOT aidlc-docs/, NOT aidlc-inputs/)
 
 **Record findings:**
 ```markdown
@@ -25,6 +25,31 @@ Check if `aidlc-docs/aidlc-state.md` exists:
 - **Project Structure**: [Monolith/Microservices/Library/Empty]
 - **Workspace Root**: [Absolute path]
 ```
+
+## Step 2.5: Scan for Pre-existing AI-DLC Inputs
+
+**Check `aidlc-inputs/` for user-provided artifacts:**
+
+- Check if `aidlc-inputs/requirements/` exists and contains files (any extension)
+  - If yes: set flag `has_input_requirements = true`
+  - Record the list of files found
+- Check if `aidlc-inputs/mocks/` exists and contains `.html` / `.htm` files (recursively)
+  - If yes: set flag `has_input_mocks = true`
+  - Record the count and relative paths of mock HTML files
+- If neither exists, set both flags to `false` — this is normal and not an error
+
+**Record findings:**
+```markdown
+## Pre-existing Inputs (aidlc-inputs/)
+- **Requirements Documents**: [Yes/No]
+  - **Files Found**: [List relative paths, or "(none)"]
+- **Mock HTML Screens**: [Yes/No]
+  - **Files Found**: [List relative paths, or "(none)"]
+```
+
+These flags will be referenced by later stages:
+- `has_input_requirements` → Requirements Analysis (Step 1.5)
+- `has_input_mocks` → Workflow Planning (Screen Design EXECUTE/SKIP decision) and Screen Design stage
 
 ## Step 3: Determine Next Phase
 
@@ -58,6 +83,10 @@ Create `aidlc-docs/aidlc-state.md`:
 - **Existing Code**: [Yes/No]
 - **Reverse Engineering Needed**: [Yes/No]
 - **Workspace Root**: [Absolute path]
+
+## Pre-existing Inputs
+- **Requirements Documents (aidlc-inputs/requirements/)**: [Yes/No]
+- **Mock HTML Screens (aidlc-inputs/mocks/)**: [Yes/No]
 
 ## Code Location Rules
 - **Application Code**: Workspace root (NEVER in aidlc-docs/)
